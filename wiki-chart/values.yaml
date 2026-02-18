@@ -1,0 +1,19 @@
+fastapi:
+  image_name: k3d-local-reg:5000/wiki-service:latest
+  replicaCount: 1
+
+postgres:
+  image: postgres:15
+  db: wiki
+  user: wiki
+  password: wiki
+
+observability:
+  prometheus:
+    enabled: true
+    scrapePath: /metrics
+  grafana:
+    enabled: true
+    adminUser: admin
+    adminPassword: admin
+
